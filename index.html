@@ -88,12 +88,12 @@
   .feat ul.points{margin:0 0 22px;padding-left:20px;font-size:15.5px}
   .feat ul.points li{margin:4px 0}
   .feat .tags{margin-top:auto;margin-bottom:20px}
-  .links{display:flex;gap:18px;font-weight:600;font-size:15px}
+  .links{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600;font-size:15px}
   .links a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
   .links a:hover{color:var(--ok)}
 
   .plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-  .plist li.row{display:grid;grid-template-columns:240px 1fr auto;gap:28px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+  .plist li.row{display:grid;grid-template-columns:240px 1fr 150px;gap:28px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
   .plist h3{font:700 21px/1.25 var(--display);margin:0}
   .plist .kind{display:block;font:500 14px/1.4 var(--body);color:var(--slate);margin-top:4px}
   .plist p{margin:0 0 10px;color:var(--slate)}
@@ -197,7 +197,7 @@
   <section id="projets">
     <div class="wrap">
       <h2>Projets</h2>
-      <p class="lead">Six projets réalisés pendant ma formation. Le code de chacun est public sur GitHub.</p>
+      <p class="lead">Six projets réalisés pendant ma formation. Le code de chacun est public sur GitHub, et deux se testent directement en ligne.</p>
 
       <div class="featured">
         <article class="feat">
@@ -223,8 +223,8 @@
           </ul>
           <ul class="tags"><li>React 19</li><li>Express</li><li>MySQL</li><li>Stripe</li></ul>
           <div class="links">
+            <a href="https://fahd2001.github.io/livres-gourmands/" target="_blank" rel="noopener">Démo en ligne</a>
             <a href="https://github.com/fahd2001/livres-gourmands" target="_blank" rel="noopener">Code source</a>
-            <a href="https://github.com/fahd2001/livres-gourmands/blob/main/docs/demo.mp4" target="_blank" rel="noopener">Vidéo de démo</a>
           </div>
         </article>
       </div>
@@ -252,7 +252,7 @@
             <p>Catalogue de produits qui refuse les données invalides à deux niveaux : middleware de validation et contraintes SQL.</p>
             <ul class="tags"><li>Node.js</li><li>Express</li><li>SQLite</li><li>React</li></ul>
           </div>
-          <div class="links"><a href="https://github.com/fahd2001/myshop" target="_blank" rel="noopener">Code source</a></div>
+          <div class="links"><a href="https://fahd2001.github.io/myshop/" target="_blank" rel="noopener">Démo en ligne</a><a href="https://github.com/fahd2001/myshop" target="_blank" rel="noopener">Code source</a></div>
         </li>
         <li class="row">
           <div><h3>Fitstart</h3><span class="kind">Design · Projet individuel</span></div>
