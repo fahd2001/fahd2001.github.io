@@ -81,6 +81,10 @@
 
   /* Projects: two featured, then a list */
   .featured{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+  .feat.feat-wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center}
+  .feat-text{display:flex;flex-direction:column;height:100%}
+  .feat-shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 32px -18px rgba(20,30,40,.35)}
+  .feat-shot img{display:block;width:100%;height:auto}
   .feat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column}
   .feat .kind{font-size:14px;color:var(--ok);font-weight:600;margin:0 0 8px}
   .feat h3{font:700 28px/1.15 var(--display);margin:0 0 12px}
@@ -113,6 +117,7 @@
     .hero{grid-template-columns:1fr;gap:40px;padding:56px 0 64px}
     .job{grid-template-columns:1fr;gap:12px}
     .featured{grid-template-columns:1fr}
+    .feat.feat-wide{grid-template-columns:1fr}
     .plist li.row{grid-template-columns:1fr;gap:8px}
     .skills{grid-template-columns:1fr 1fr}
     nav a:not(:last-child){display:none}
@@ -210,19 +215,37 @@
   <section id="projets">
     <div class="wrap">
       <h2>Projets</h2>
-      <p class="lead">Six projets réalisés pendant ma formation, dont quatre se testent en ligne, un projet webmaster non rémunéré et une étude de marché en cours.</p>
+      <p class="lead">Un projet personnel complet, six projets de formation dont cinq se testent en ligne, un projet webmaster non rémunéré et une étude de marché en cours.</p>
 
       <div class="featured">
+        <article class="feat feat-wide">
+          <div class="feat-text">
+            <p class="kind">Soutien informatique · Projet personnel</p>
+            <h3>Helpdesk TI</h3>
+            <p>Une application de soutien informatique : les employés signalent un problème, les agents le règlent, et le superviseur s'assure que chaque billet respecte les délais promis.</p>
+            <ul class="points">
+              <li>Délais de service (SLA) par priorité, mis en pause pendant l'attente du demandeur</li>
+              <li>Trois rôles avec leurs droits : employé, agent, superviseur</li>
+              <li>Tableau de bord : billets hors délai, à risque, charge par agent</li>
+              <li>Règles métier isolées et testées : 26 tests, intégration continue, image Docker</li>
+            </ul>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>JWT</li></ul>
+            <div class="links"><a href="https://fahd2001.github.io/helpdesk-ti/" target="_blank" rel="noopener">Démo en ligne</a><a href="https://github.com/fahd2001/helpdesk-ti" target="_blank" rel="noopener">Code source</a></div>
+          </div>
+          <a class="feat-shot" href="https://fahd2001.github.io/helpdesk-ti/" target="_blank" rel="noopener">
+            <img src="img/helpdesk-ti.webp" width="1440" height="855" loading="lazy" alt="Liste des billets du Helpdesk TI, avec une barre de délai sous chaque billet : verte, orange quand l'échéance approche, grise quand elle est en pause.">
+          </a>
+        </article>
         <article class="feat">
           <p class="kind">Paiement · Projet d'équipe</p>
           <h3>PayGate .NET</h3>
           <p>Une passerelle de paiement qui confirme chaque transaction côté serveur, au lieu de faire confiance au navigateur.</p>
           <ul class="points">
             <li>Architecture en couches et fournisseur interchangeable (IPaymentGateway)</li>
-            <li>Webhooks Stripe à signature vérifiée</li>
-            <li>Historique des transactions avec EF Core</li>
+            <li>Webhooks Stripe signés et idempotents, paiements échoués enregistrés</li>
+            <li>20 tests xUnit et intégration continue</li>
           </ul>
-          <ul class="tags"><li>C#</li><li>ASP.NET Core 8</li><li>Stripe</li><li>EF Core</li><li>SQLite</li></ul>
+          <ul class="tags"><li>C#</li><li>ASP.NET Core 8</li><li>Stripe</li><li>EF Core</li><li>xUnit</li></ul>
           <div class="links"><a href="https://fahd2001.github.io/paygate-dotnet/" target="_blank" rel="noopener">Démo en ligne</a><a href="https://github.com/fahd2001/paygate-dotnet" target="_blank" rel="noopener">Code source</a></div>
         </article>
         <article class="feat">
@@ -231,8 +254,8 @@
           <p>Une librairie culinaire en ligne, de la maquette Figma jusqu'au paiement.</p>
           <ul class="points">
             <li>Comptes clients avec bcrypt et JWT</li>
-            <li>Panier global conservé entre les visites</li>
-            <li>Paiement Stripe Checkout en dollars canadiens</li>
+            <li>Paiement Stripe aux prix vérifiés par le serveur, pas par le navigateur</li>
+            <li>Tests de l'API et intégration continue</li>
           </ul>
           <ul class="tags"><li>React 19</li><li>Express</li><li>MySQL</li><li>Stripe</li></ul>
           <div class="links">
@@ -305,7 +328,7 @@
         <div><h3>Soutien informatique</h3><p>Diagnostic et correction de bugs, maintenance et performance de sites, bases en réseaux (ENSA), Windows</p></div>
         <div><h3>Données</h3><p>MySQL, SQL Server, SQLite, Entity Framework Core, migrations</p></div>
         <div><h3>Leadership et supervision</h3><p>Supervision d'équipe, coordination d'événements, gestion de projet (MVP livré dans les délais), gestion des situations difficiles</p></div>
-        <div><h3>Mobile, desktop et outils</h3><p>NativeScript, TypeScript, Windows Forms, Git, GitHub, Salesforce</p></div>
+        <div><h3>Qualité et outils</h3><p>Tests automatisés (Vitest, xUnit), intégration continue (GitHub Actions), Docker, Git, NativeScript, Windows Forms</p></div>
       </div>
     </div>
   </section>
